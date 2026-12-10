@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105820-2EF3-hanna-a078122-ternary-matrix-coefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "There exists a matrix satisfying the conditions below. For every such matrix $M$ and all integers $n>0$ and $0\\le k<n$, the coefficient identity is\n\n$$\nM(n,k)=[x^{3^n-3^{n-k}}]\\prod_{j=0}^{n-k}\\frac{1}{1-x^{3^j}}.\n$$",
+          "title": "Hanna’s ternary matrix coefficient conjecture (OEIS A078122)",
+          "value": "The formula identifies entries of the recursively defined matrix with coefficients of finite products for partitions into powers of three."
+        },
+        "zh": {
+          "statement": "满足下述条件的矩阵存在。对任意这样的矩阵 $M$ 以及所有满足 $n>0$、$0\\le k<n$ 的整数 $n,k$，有\n\n$$\nM(n,k)=[x^{3^n-3^{n-k}}]\\prod_{j=0}^{n-k}\\frac{1}{1-x^{3^j}}.\n$$",
+          "title": "Hanna 的三进制矩阵系数猜想（OEIS A078122）",
+          "value": "该公式把递推定义的矩阵元素与按 3 的幂分拆的有限乘积生成函数的系数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "FORMULA, second entry, beginning “M(n, k) = the coefficient” and ending “(conjecture)” (archived HTML line 247). The matrix is specified in NAME and EXAMPLE. MAPLE and MATHEMATICA both impose the first-column condition.",
+        "path": "README.md",
+        "prior_credit": "Hanna’s OEIS entry states the coefficient conjecture. TrureTuring’s fixed result proves the formula for every admissible matrix and establishes existence.",
+        "revision": "c89e23943841d6351503db13d1189280a4f24ee1",
+        "sha256": "a0e2bcc87e69ac8ddd8a9d078e16a7116cf9b2c478ac7f00b23f2bfb25229435"
+      },
+      "state": "preparing",
+      "target_digest": "dfe43ca464bccfa303ef1accd8fd539c8454963ca91527b588523d288b46f03c"
+    }
+  }
 }
