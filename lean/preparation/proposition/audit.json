@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zeroth row and zeroth column are included, and entries strictly above the diagonal are zero.",
+      "clause": "matrix-domain",
+      "conclusion": "The Lean domain and shape are exactly the infinite lower triangular nonnegative-integer matrix described in the frozen text.",
+      "definitions": "Matrix ℕ ℕ ℕ is a function of two natural indices with natural-valued entries, and IsLowerTriangular forces M i j = 0 for i < j.",
+      "dependencies": "Matrix.IsLowerTriangular is the standard Mathlib predicate used by both the frozen target and the fixed declaration.",
+      "hypotheses": "The collection of admissible matrices is restricted to this domain and also satisfies both boundary clauses and the cube relation.",
+      "nonvacuity": "The fixed theorem supplies an actual natural-valued lower triangular matrix satisfying the remaining source conditions as well.",
+      "quantifiers": "Both matrix indices range independently over all natural numbers, so the full matrix is infinite.",
+      "scope_and_credit": "OEIS A078122 NAME, archived line 131, specifies the infinite lower triangular shape, and the example and programs use nonnegative integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two clauses agree at M(0,0), and the remaining entries of row zero vanish by lower triangularity.",
+      "clause": "first-column-and-diagonal",
+      "conclusion": "The two conjuncts set exactly the indicated entries to one in every row, with no extra boundary restriction.",
+      "definitions": "M n 0 picks out the first column and M n n picks out the main diagonal in zero-based indexing.",
+      "dependencies": "OEIS EXAMPLE lines 263–271, MAPLE lines 287–299, and MATHEMATICA line 315 independently identify the first-column convention.",
+      "hypotheses": "The boundary entries are imposed as part of admissibility together with lower triangularity and the cube relation.",
+      "nonvacuity": "Reading the NAME first-row notation literally would force M(0,1) to be both zero and one. The example and programs agree on the consistent first-column condition, realized by the fixed theorem.",
+      "quantifiers": "The two Lean quantifiers each range over every natural row index, including zero.",
+      "scope_and_credit": "The first-column reading is documented for Hanna’s entry and matches the TrureTuring archive, which records the NAME index error and its correction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the equation is M(0,0)^3 = M(1,1). Entries with j > i are zero on both sides.",
+      "clause": "cubic-shift",
+      "conclusion": "The cube entry equals the source matrix entry with both indices increased by one, exactly as in NAME and EXAMPLE.",
+      "definitions": "Restricting both indices by Fin.val gives the leading block B_m, whose third matrix power is evaluated at i and j.",
+      "dependencies": "Mathlib submatrix and matrix power give ordinary finite matrix multiplication over the naturals with well-defined finite sums.",
+      "hypotheses": "For lower triangular M, only intermediate indices i ≥ a ≥ b ≥ j can contribute to the cube entry. All lie inside any block containing i and j.",
+      "nonvacuity": "The fixed solution exhibits a source matrix obeying the cube relation for all blocks, and the source example displays an explicit block.",
+      "quantifiers": "Every natural m is used and each Fin (m + 1) index independently represents an integer from zero through m inclusive.",
+      "scope_and_credit": "NAME line 131 and EXAMPLE lines 263–271 give the cubic shift. The separate iterated-power observation in COMMENTS line 202 adds no requested clause here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness must obey the first column, diagonal and cubic shift for every block size, including the one-by-one block.",
+      "clause": "existence",
+      "conclusion": "The existential clause asserts that at least one matrix satisfies all the conditions rather than treating consistency as a premise.",
+      "definitions": "The witness must satisfy the same source matrix predicate that occurs as the premise of the coefficient assertion.",
+      "dependencies": "The clause uses the full conjunction of domain, boundary and block-cube requirements in hannaA078122IsSourceMatrix.",
+      "hypotheses": "Existence is a conjunct of the frozen goal, so it carries no assumption that a witness is already supplied.",
+      "nonvacuity": "The first branch of the fixed result supplies EN 1 with Mstar_source, which establishes the nonemptiness required here.",
+      "quantifiers": "The existential quantifier has scope over the full infinite natural-valued matrix, before the separate universal statement.",
+      "scope_and_credit": "The OEIS formula presupposes the named recursively specified matrix. The frozen manuscript and TrureTuring claim make its existence explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n = 1, k = 0 is admitted. All k = 0 below the diagonal are included and every k = n is excluded.",
+      "clause": "universal-coefficient-domain",
+      "conclusion": "The guarded equality covers all entries strictly below the diagonal, and it excludes the diagonal and the zeroth row from the formula.",
+      "definitions": "Natural indices in Lean and the two inequality guards describe precisely the frozen range of integer indices.",
+      "dependencies": "The formula uses natural indices, and the guards ensure n − k is positive and 3^(n−k) ≤ 3^n.",
+      "hypotheses": "The premise hannaA078122IsSourceMatrix M is the complete source condition, independent of the two index guards.",
+      "nonvacuity": "The separate existence conjunct supplies an admissible M, and the numerical guards have instances such as n = 1 and k = 0.",
+      "quantifiers": "The coefficient equality is universal in every admissible M, positive row n and column index k with 0 ≤ k < n.",
+      "scope_and_credit": "The original OEIS FORMULA line 247 gives whenever 0<=k<n for all n>0. The universal M formulation applies to the source matrix specification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The j = 0 factor is 1/(1 − X), and Finset.range (d + 1) includes the final j = d factor.",
+      "clause": "ternary-product",
+      "conclusion": "The inverse of this finite product equals the product of the individual inverses, as used by the frozen coefficient formula.",
+      "definitions": "The Lean series is the inverse of the finite product of the factors 1 − X^(3^j) in the commutative ring of rational formal power series.",
+      "dependencies": "PowerSeries.X, finite products and formal power series inversion over ℚ are the Mathlib operations used in the fixed declaration.",
+      "hypotheses": "Since each exponent 3^j is positive, every denominator factor has constant term one and is a unit in ℚ[[X]].",
+      "nonvacuity": "The inclusive finite product is defined for every natural d, and all its inverse factors exist as formal power series.",
+      "quantifiers": "The product has one factor for every natural j from zero through d = n − k, with both endpoints included.",
+      "scope_and_credit": "The original OEIS FORMULA line 247 gives the reciprocal of the product from j = 0 to n − k, with powers 3^j.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 the coefficient index is zero, and the reciprocal product has constant coefficient one.",
+      "clause": "coefficient-interpretation",
+      "conclusion": "The right side is a single coefficient in the indicated formal power series and has the same value as the indicated natural matrix entry in ℚ.",
+      "definitions": "PowerSeries.coeff r evaluates the coefficient at exponent r and yields a rational number, matching the stated meaning of [x^r].",
+      "dependencies": "PowerSeries.coeff and the natural-to-rational cast are the exact Lean counterparts of coefficient extraction and the comparison in ℚ.",
+      "hypotheses": "The guards make r nonnegative, and both sides of the Lean equality are interpreted over ℚ via the canonical cast of M n k.",
+      "nonvacuity": "Coefficient extraction over rational formal series is defined for every natural r, including the zero exponent actually present when k = 0.",
+      "quantifiers": "The coefficient index r is specialized to 3^n − 3^(n−k) for every guarded choice of n and k.",
+      "scope_and_credit": "OEIS FORMULA line 247 states formal coefficient extraction. The frozen notation and rational coefficient ring make that reading explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 this gives one, at k = n − 1 the product runs through j = 1, and the diagonal is outside the coefficient identity.",
+      "clause": "coefficient-identity",
+      "conclusion": "The equality identifies M(n,k) with the coefficient of x^(3^n − 3^(n−k)) in the reciprocal ternary product.",
+      "definitions": "The coefficient index is 3 raised to n minus 3 raised to n − k, and the same n − k determines the product upper limit.",
+      "dependencies": "The product and coefficient operations are the preceding frozen definitions, and the fixed theorem proves the positive target with both conjuncts.",
+      "hypotheses": "The source-matrix predicate and guards are the full premises for the equality, and no analytic convergence assumption is imposed.",
+      "nonvacuity": "The theorem supplies a source matrix and proves the equality on the unrestricted guarded index domain, which includes arbitrarily large rows.",
+      "quantifiers": "For every admissible M and every n > 0, 0 ≤ k < n, the equality is asserted at the single entry M(n,k).",
+      "scope_and_credit": "This is Hanna’s FORMULA conjecture at line 247 and the coefficient part of TrureTuring result. COMMENTS line 204 asks a separate row-sum equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd665b4c8f1c52ca72de0f9451feee8a98158c6016125f21b3f9a258ef9c2c68",
+  "repository": "lean4human/L4H-20261210-105820-2EF3-hanna-a078122-ternary-matrix-coefficient",
+  "reviewer_operation": "site-review-EZ7PBcepi5s7xc3_a5MJk6Dvx5OXLTHL5W24wxmnB8I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the entire frozen mathematical statement and its coefficient notation. The original second FORMULA entry gives the range and reciprocal ternary coefficient. The NAME, EXAMPLE and both source programs establish the lower triangular cubic shift and the first-column and diagonal convention, with explicit existence checked against the fixed proposition. The independent row-sum question is located in the second COMMENTS entry.",
+  "source_digest": "a0e2bcc87e69ac8ddd8a9d078e16a7116cf9b2c478ac7f00b23f2bfb25229435",
+  "target_id": "proposition"
+}

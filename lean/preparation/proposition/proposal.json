@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M=(M(i,j))_{i,j\\ge 0}$ be an infinite lower triangular matrix with nonnegative integer entries.",
+      "id": "matrix-domain",
+      "lean_fragment": "def hannaA078122IsSourceMatrix (M : Matrix ℕ ℕ ℕ) : Prop :=\n  M.IsLowerTriangular",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its first column and diagonal satisfy $M(i,0)=M(i,i)=1$ for all $i\\ge 0$.",
+      "id": "first-column-and-diagonal",
+      "lean_fragment": "(∀ n : ℕ, M n 0 = 1) ∧\n    (∀ n : ℕ, M n n = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $m\\ge 0$, let $B_m=(M(i,j))_{0\\le i,j\\le m}$ be the leading principal block. Require that, for every $0\\le i,j\\le m$,\n\n$$\n(B_m^3)_{ij}=M(i+1,j+1).\n$$",
+      "id": "cubic-shift",
+      "lean_fragment": "∀ (m : ℕ) (i j : Fin (m + 1)),\n      ((M.submatrix (fun a : Fin (m + 1) => a.val)\n        (fun a : Fin (m + 1) => a.val)) ^ 3) i j = M (i.val + 1) (j.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists a matrix satisfying the conditions below.",
+      "id": "existence",
+      "lean_fragment": "(∃ M : Matrix ℕ ℕ ℕ, hannaA078122IsSourceMatrix M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such matrix $M$ and all integers $n>0$ and $0\\le k<n$, the coefficient identity is",
+      "id": "universal-coefficient-domain",
+      "lean_fragment": "∀ M : Matrix ℕ ℕ ℕ, hannaA078122IsSourceMatrix M →\n      ∀ (n k : ℕ), 0 < n → k < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{j=0}^{n-k}\\frac{1}{1-x^{3^j}}",
+      "id": "ternary-product",
+      "lean_fragment": "noncomputable def hannaA078122PartitionSeries (d : ℕ) : PowerSeries ℚ :=\n  (∏ j ∈ Finset.range (d + 1),\n    ((1 : PowerSeries ℚ) - PowerSeries.X ^ (3 ^ j)))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[x^r]$ denotes the coefficient of $x^r$ in a formal power series over $\\mathbb{Q}$.",
+      "id": "coefficient-interpretation",
+      "lean_fragment": "(M n k : ℚ) =\n          PowerSeries.coeff (3 ^ n - 3 ^ (n - k)) (hannaA078122PartitionSeries (n - k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM(n,k)=[x^{3^n-3^{n-k}}]\\prod_{j=0}^{n-k}\\frac{1}{1-x^{3^j}}.\n$$",
+      "id": "coefficient-identity",
+      "lean_fragment": "(M n k : ℚ) =\n          PowerSeries.coeff (3 ^ n - 3 ^ (n - k)) (hannaA078122PartitionSeries (n - k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c89e23943841d6351503db13d1189280a4f24ee1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target requires both existence and the complete guarded coefficient formula for every admissible matrix. The fixed TrureTuring theorem proves both conjuncts.",
+      "credit": "Paul D. Hanna is credited for the conjecture in the second FORMULA entry of OEIS A078122. TrureTuring is credited for the fixed formal proof.",
+      "motivation": "A cubic shift of a lower triangular matrix determines its entries recursively. The conjecture expresses each entry below the diagonal as a coefficient of a finite generating product for partitions into powers of three.",
+      "statement": "There exists a matrix satisfying the conditions below. For every such matrix $M$ and all integers $n>0$ and $0\\le k<n$, the coefficient identity is\n\n$$\nM(n,k)=[x^{3^n-3^{n-k}}]\\prod_{j=0}^{n-k}\\frac{1}{1-x^{3^j}}.\n$$",
+      "title": "Hanna’s ternary matrix coefficient conjecture (OEIS A078122)"
+    },
+    "zh": {
+      "contribution": "冻结命题同时要求满足约束的矩阵存在，以及每个这样的矩阵在全部指定指标上的系数等式。TrureTuring 的固定定理证明了这两个结论。",
+      "credit": "猜想归于 OEIS A078122 的 Paul D. Hanna，位置为 FORMULA 栏第二条。固定形式化证明归于 TrureTuring。",
+      "motivation": "下三角矩阵的三次幂与指标平移给出了递推定义。猜想把主对角线下方的每个元素表示为按三的幂分拆的有限生成乘积的系数。",
+      "statement": "满足下述条件的矩阵存在。对任意这样的矩阵 $M$ 以及所有满足 $n>0$、$0\\le k<n$ 的整数 $n,k$，有\n\n$$\nM(n,k)=[x^{3^n-3^{n-k}}]\\prod_{j=0}^{n-k}\\frac{1}{1-x^{3^j}}.\n$$",
+      "title": "Hanna 的三进制矩阵系数猜想（OEIS A078122）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105820-2EF3-hanna-a078122-ternary-matrix-coefficient",
+  "review_scope": {
+    "boundary_cases": "Row zero and m = 0 are present in the matrix conditions, k = 0 is included for positive rows, and the coefficient clause excludes the diagonal.",
+    "correspondence": {
+      "conclusion": "There is a source matrix, and for each such matrix all positive-row entries strictly below the diagonal equal the indicated rational formal power series coefficient.",
+      "correspondence": "Fin (m + 1) represents inclusive block indices, the index shifts on both axes are by one, and the guarded exponent arithmetic matches natural subtraction.",
+      "definitions": "The matrix is natural-valued and lower triangular. The rational formal series is the reciprocal of the finite product of 1 − X^(3^j) for all 0 ≤ j ≤ n − k.",
+      "hypotheses": "First column and diagonal are all ones, and every finite leading principal block satisfies the cubic shift. The source example and both programs resolve the NAME indexing error.",
+      "reviewer": "site-review-EZ7PBcepi5s7xc3_a5MJk6Dvx5OXLTHL5W24wxmnB8I",
+      "scope": "The target formalizes the second FORMULA entry with explicit existence. The separate COMMENTS row-sum conjecture and the binary square-shift analogue are distinct scopes.",
+      "source_statement": "OEIS A078122 revision 10, second FORMULA entry, states the coefficient formula on n > 0 and 0 ≤ k < n. The frozen manuscript also spells out the existence implicit in the named matrix."
+    },
+    "dependencies": "The frozen target uses Mathlib matrix blocks, matrix powers and formal power series over ℚ. The proof wrapper invokes the pinned TrureTuring declaration.",
+    "domains": "Indices and entries are natural numbers. The coefficient identity compares the rational cast of the entry to an element of ℚ obtained from a formal series.",
+    "nonvacuity": "The explicit existential conjunct requires a witness to the full source specification. The fixed theorem supplies EN 1 and proves the guarded equality separately.",
+    "preparer": "site-publication-c89e23943841d6351503db13d1189280a4f24ee1",
+    "reviewer": "site-review-EZ7PBcepi5s7xc3_a5MJk6Dvx5OXLTHL5W24wxmnB8I",
+    "source_sha256": "a0e2bcc87e69ac8ddd8a9d078e16a7116cf9b2c478ac7f00b23f2bfb25229435",
+    "target_digest": "dfe43ca464bccfa303ef1accd8fd539c8454963ca91527b588523d288b46f03c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "FORMULA, second entry, beginning “M(n, k) = the coefficient” and ending “(conjecture)” (archived HTML line 247). The matrix is specified in NAME and EXAMPLE. MAPLE and MATHEMATICA both impose the first-column condition.",
+    "path": "README.md",
+    "prior_credit": "Hanna’s OEIS entry states the coefficient conjecture. TrureTuring’s fixed result proves the formula for every admissible matrix and establishes existence.",
+    "revision": "c89e23943841d6351503db13d1189280a4f24ee1",
+    "sha256": "a0e2bcc87e69ac8ddd8a9d078e16a7116cf9b2c478ac7f00b23f2bfb25229435"
+  },
+  "source_digest": "a0e2bcc87e69ac8ddd8a9d078e16a7116cf9b2c478ac7f00b23f2bfb25229435",
+  "sources": {
+    "README.md": {
+      "sha256": "a0e2bcc87e69ac8ddd8a9d078e16a7116cf9b2c478ac7f00b23f2bfb25229435"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Block\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.RingTheory.PowerSeries.WellKnown\n\nopen scoped BigOperators\n\ndef hannaA078122IsSourceMatrix (M : Matrix ℕ ℕ ℕ) : Prop :=\n  M.IsLowerTriangular ∧\n    (∀ n : ℕ, M n 0 = 1) ∧\n    (∀ n : ℕ, M n n = 1) ∧\n    ∀ (m : ℕ) (i j : Fin (m + 1)),\n      ((M.submatrix (fun a : Fin (m + 1) => a.val)\n        (fun a : Fin (m + 1) => a.val)) ^ 3) i j = M (i.val + 1) (j.val + 1)\n\nnoncomputable def hannaA078122PartitionSeries (d : ℕ) : PowerSeries ℚ :=\n  (∏ j ∈ Finset.range (d + 1),\n    ((1 : PowerSeries ℚ) - PowerSeries.X ^ (3 ^ j)))⁻¹\n\ndef wishpool_target_prop : Prop :=\n  (∃ M : Matrix ℕ ℕ ℕ, hannaA078122IsSourceMatrix M) ∧\n    ∀ M : Matrix ℕ ℕ ℕ, hannaA078122IsSourceMatrix M →\n      ∀ (n k : ℕ), 0 < n → k < n →\n        (M n k : ℚ) =\n          PowerSeries.coeff (3 ^ n - 3 ^ (n - k)) (hannaA078122PartitionSeries (n - k))\n",
+    "state": "preparing",
+    "target_digest": "dfe43ca464bccfa303ef1accd8fd539c8454963ca91527b588523d288b46f03c"
+  },
+  "target_id": "proposition"
+}
