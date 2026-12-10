@@ -24,6 +24,30 @@
           "value": "该公式把递推定义的矩阵元素与按 3 的幂分拆的有限乘积生成函数的系数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Row zero and m = 0 are present in the matrix conditions, k = 0 is included for positive rows, and the coefficient clause excludes the diagonal.",
+        "correspondence": {
+          "conclusion": "There is a source matrix, and for each such matrix all positive-row entries strictly below the diagonal equal the indicated rational formal power series coefficient.",
+          "correspondence": "Fin (m + 1) represents inclusive block indices, the index shifts on both axes are by one, and the guarded exponent arithmetic matches natural subtraction.",
+          "definitions": "The matrix is natural-valued and lower triangular. The rational formal series is the reciprocal of the finite product of 1 − X^(3^j) for all 0 ≤ j ≤ n − k.",
+          "hypotheses": "First column and diagonal are all ones, and every finite leading principal block satisfies the cubic shift. The source example and both programs resolve the NAME indexing error.",
+          "reviewer": "site-review-EZ7PBcepi5s7xc3_a5MJk6Dvx5OXLTHL5W24wxmnB8I",
+          "scope": "The target formalizes the second FORMULA entry with explicit existence. The separate COMMENTS row-sum conjecture and the binary square-shift analogue are distinct scopes.",
+          "source_statement": "OEIS A078122 revision 10, second FORMULA entry, states the coefficient formula on n > 0 and 0 ≤ k < n. The frozen manuscript also spells out the existence implicit in the named matrix."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix blocks, matrix powers and formal power series over ℚ. The proof wrapper invokes the pinned TrureTuring declaration.",
+        "domains": "Indices and entries are natural numbers. The coefficient identity compares the rational cast of the entry to an element of ℚ obtained from a formal series.",
+        "evidence": {
+          "audit_sha256": "3759f14d148fd22845cac11424a3a88b97b3fc277a20e2a35f2b79a54321f96b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd665b4c8f1c52ca72de0f9451feee8a98158c6016125f21b3f9a258ef9c2c68"
+        },
+        "nonvacuity": "The explicit existential conjunct requires a witness to the full source specification. The fixed theorem supplies EN 1 and proves the guarded equality separately.",
+        "preparer": "site-publication-c89e23943841d6351503db13d1189280a4f24ee1",
+        "reviewer": "site-review-EZ7PBcepi5s7xc3_a5MJk6Dvx5OXLTHL5W24wxmnB8I",
+        "source_sha256": "a0e2bcc87e69ac8ddd8a9d078e16a7116cf9b2c478ac7f00b23f2bfb25229435",
+        "target_digest": "dfe43ca464bccfa303ef1accd8fd539c8454963ca91527b588523d288b46f03c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "c89e23943841d6351503db13d1189280a4f24ee1",
         "sha256": "a0e2bcc87e69ac8ddd8a9d078e16a7116cf9b2c478ac7f00b23f2bfb25229435"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dfe43ca464bccfa303ef1accd8fd539c8454963ca91527b588523d288b46f03c"
     }
   }
